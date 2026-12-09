@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neelanjana&#39;s Portfolio</title>
+<meta name="description" content="Product Designer with 6 years of experience across B2B SaaS and enterprise AI.">
+<meta property="og:title" content="Neelanjana's Portfolio">
+<style>
+  :root{
+    --text:#37352f; --muted:#787774; --light:#9b9a97; --line:rgba(55,53,47,.09); --line2:rgba(55,53,47,.16);
+    --hover:rgba(55,53,47,.06); --bg:#fff; --gray-bg:#f1f1ef; --purple-bg:#f6f3f9; --green:#448361; --yellow:#cb912f;
+    --font:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:underline;text-decoration-color:rgba(55,53,47,.4);text-underline-offset:2px}
+  a:hover{text-decoration-color:var(--text)}
+  img,video{max-width:100%;display:block}
+
+  /* sidebar layout */
+  .side{position:fixed;top:0;left:0;bottom:0;width:264px;background:#f7f7f5;border-right:1px solid var(--line);overflow-y:auto;padding:16px 10px 20px;display:flex;flex-direction:column;z-index:30;transition:transform .2s ease}
+  .me{display:flex;align-items:center;gap:10px;padding:6px 8px 14px;text-decoration:none;color:var(--text)}
+  .av{width:40px;height:40px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:17px;color:#5b3fa6;background:#e9e1fb}
+  .nm{font-weight:600;font-size:15px;line-height:1.25}
+  .rl{font-size:13px;color:var(--muted)}
+  .sh{font-size:12px;font-weight:600;color:var(--light);padding:14px 8px 4px;letter-spacing:.02em}
+  .nl{display:flex;align-items:flex-start;gap:8px;padding:5px 8px;border-radius:5px;text-decoration:none;color:#5f5e5b;font-size:14px;line-height:1.35}
+  .nl:hover{background:var(--hover);color:var(--text)}
+  .nl.on{background:rgba(55,53,47,.08);color:var(--text);font-weight:500}
+  .nl .ic{flex:none;width:18px;height:18px;display:flex;align-items:center;justify-content:center;font-size:14px;margin-top:1px}
+  .nl .ic img{width:16px;height:16px;object-fit:contain}
+  .nl .ext{margin-left:auto;opacity:.45;font-size:12px}
+  .side-foot{margin-top:auto;padding:16px 8px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.7}
+  .side-foot a{text-decoration:none;color:var(--muted)}
+  .side-foot a:hover{color:var(--text)}
+  .main{margin-left:264px;min-height:100vh}
+  .mbar{display:none}
+  .scrim{display:none}
+
+  /* page frame */
+  .cover{height:30vh;min-height:180px;max-height:280px;width:100%;object-fit:cover;background:var(--gray-bg)}
+  .cover-home{background:
+      radial-gradient(60% 120% at 12% 30%,#f7b7a3 0%,transparent 60%),
+      radial-gradient(50% 110% at 45% 80%,#b9a6f2 0%,transparent 62%),
+      radial-gradient(55% 120% at 78% 25%,#8fd3e8 0%,transparent 60%),
+      radial-gradient(40% 90% at 98% 90%,#f5d77f 0%,transparent 60%),#efe9f7}
+  .page{max-width:860px;margin:0 auto;padding:0 64px 120px}
+  .page.has-cover .page-icon{margin-top:-42px}
+  .page-icon{font-size:72px;line-height:1;width:78px;height:78px;display:flex;align-items:center;margin-top:40px}
+  .page-icon img{width:78px;height:78px;object-fit:contain;border-radius:6px}
+  h1.title{font-size:40px;line-height:1.2;font-weight:700;margin:24px 0 12px;letter-spacing:-.01em}
+  .no-icon h1.title{margin-top:56px}
+  h2{font-size:1.5em;font-weight:600;line-height:1.3;margin:2em 0 .3em}
+  h3{font-size:1.25em;font-weight:600;line-height:1.3;margin:1.6em 0 .2em}
+  p{margin:.35em 0;padding:3px 2px;min-height:1em}
+  .gray{color:var(--muted)}
+  .yellow{color:var(--yellow)}
+  .green{color:var(--green)}
+  ul,ol{margin:.2em 0;padding-left:1.7em}
+  li{padding:3px 0}
+  blockquote{margin:.6em 0;padding:2px 14px;border-left:3px solid currentColor}
+  .callout{display:flex;gap:10px;padding:16px 16px 16px 12px;border-radius:4px;background:var(--gray-bg);margin:.6em 0}
+  .callout .ci{font-size:1.2em;line-height:1.35}
+  hr{border:0;border-top:1px solid var(--line2);margin:1.2em 0}
+
+  figure{margin:1em 0}
+  figure img,figure video{width:100%;border-radius:2px}
+  figcaption{font-size:14px;color:var(--muted);padding:6px 2px 0}
+  video{background:#000;border-radius:4px}
+
+  /* toggles */
+  details.toggle{margin:2px 0;padding:3px 2px}
+  details.toggle>summary{list-style:none;cursor:pointer;display:flex;gap:6px;align-items:flex-start}
+  details.toggle>summary::-webkit-details-marker{display:none}
+  details.toggle>summary::before{content:"";flex:none;width:0;height:0;margin:7px 6px 0 4px;border-left:7px solid var(--text);border-top:5px solid transparent;border-bottom:5px solid transparent;transition:transform .15s}
+  details.toggle[open]>summary::before{transform:rotate(90deg)}
+  details.toggle>.tb{padding-left:24px}
+  details.toggle.bg-gray{background:var(--gray-bg);border-radius:4px;padding:6px 8px}
+  details.toggle.bg-purple{background:var(--purple-bg);border-radius:4px;padding:6px 8px}
+
+  /* simple table */
+  table.simple{border-collapse:collapse;width:100%;margin:1em 0;font-size:15px}
+  table.simple td{border:1px solid var(--line2);padding:8px 10px;vertical-align:top}
+  table.simple tr:first-child td{font-weight:600;background:#f7f7f5}
+
+  /* properties (Notion database fields) */
+  .props{margin:4px 0 20px;border-bottom:1px solid var(--line);padding-bottom:16px}
+  .prop{display:grid;grid-template-columns:160px 1fr;gap:8px;padding:6px 0;font-size:14.5px}
+  .prop .k{color:var(--muted);display:flex;gap:6px;align-items:flex-start}
+  .prop .k svg{flex:none;margin-top:3px;opacity:.6}
+
+  /* resume file block */
+  .fileblock{display:inline-flex;align-items:center;gap:8px;padding:4px 8px;margin:4px 0;border-radius:4px;text-decoration:none;font-size:15px}
+  .fileblock:hover{background:var(--hover)}
+  .fileblock svg{opacity:.7}
+  .bookmark{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--line2);border-radius:6px;text-decoration:none;font-weight:500;margin:4px 0}
+  .bookmark:hover{background:var(--hover)}
+
+  /* galleries */
+  .db{margin:2em 0 1em}
+  .db-title{display:flex;align-items:center;gap:8px;font-size:1.25em;font-weight:700;margin:0 0 4px;padding:4px 2px}
+  .db-desc{color:var(--muted);font-size:14px;margin:0 2px 10px}
+  .db-bar{border-top:1px solid var(--line);margin-bottom:14px}
+  .gallery{display:grid;gap:14px}
+  .gallery.lg{grid-template-columns:repeat(2,1fr)}
+  .gallery.md{grid-template-columns:repeat(2,1fr)}
+  .card{display:flex;flex-direction:column;border-radius:6px;overflow:hidden;text-decoration:none;color:var(--text);
+        box-shadow:rgba(15,15,15,.06) 0 0 0 1px,rgba(15,15,15,.06) 0 2px 4px;background:#fff;transition:background .12s,transform .15s,box-shadow .15s}
+  .card:hover{background:#fafaf9;transform:translateY(-2px);box-shadow:rgba(15,15,15,.08) 0 0 0 1px,rgba(15,15,15,.1) 0 8px 18px}
+  .card .thumb{aspect-ratio:16/9;background:var(--gray-bg);border-bottom:1px solid var(--line);overflow:hidden}
+  .gallery.md .card .thumb{aspect-ratio:16/9}
+  .card .thumb img{width:100%;height:100%;object-fit:cover;object-position:center}
+  .card .name{display:flex;gap:8px;align-items:flex-start;padding:10px 12px 12px;font-size:14px;font-weight:500;line-height:1.4}
+  .card .name img{width:18px;height:18px;object-fit:contain;flex:none;margin-top:1px}
+  .card .name .em{flex:none}
+
+  .page-footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted)}
+  .page-footer a{text-decoration:none;color:var(--muted)}
+  .page-footer a:hover{color:var(--text)}
+
+  .view{display:none}
+  .view.active{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  @media (max-width:640px){
+    .side{transform:translateX(-100%);box-shadow:none}
+    body.menu .side{transform:none;box-shadow:0 0 40px rgba(0,0,0,.18)}
+    body.menu .scrim{display:block;position:fixed;inset:0;background:rgba(15,15,15,.25);z-index:25}
+    .main{margin-left:0}
+    .mbar{display:flex;position:sticky;top:0;z-index:20;height:52px;align-items:center;gap:10px;padding:0 12px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-weight:600;font-size:15px}
+    .mbar button{border:0;background:none;font-size:22px;line-height:1;padding:6px 8px;border-radius:6px;cursor:pointer;color:var(--text)}
+    .mbar button:hover{background:var(--hover)}
+  }
+  @media (max-width:1100px) and (min-width:641px){
+    .side{width:220px}
+    .main{margin-left:220px}
+    .page{padding:0 32px 100px}
+    h1.title{font-size:32px}
+    .gallery.lg,.gallery.md{grid-template-columns:1fr}
+  }
+  @media (max-width:720px){
+    .page{padding:0 20px 80px}
+    h1.title{font-size:30px}
+    .gallery.lg,.gallery.md{grid-template-columns:1fr}
+    .prop{grid-template-columns:1fr;gap:2px}
+    .page-icon{font-size:56px;width:60px;height:60px}
+    .page-icon img{width:60px;height:60px}
+    .cover{height:22vh;min-height:140px}
+    table.simple{font-size:14px}
+  }
+</style>
+</head>
+<body>
+
+<aside class="side" id="side" aria-label="Site navigation">
+  <a class="me" href="#home"><div class="av">N</div><div><div class="nm">Neelanjana Maity</div><div class="rl">Product Designer</div></div></a>
+  <a class="nl" data-r="home" href="#home"><span class="ic">🏠</span><span>Home</span></a>
+  <div class="sh">Featured Work</div>
+  <a class="nl" data-r="ai-contract-agent" href="#ai-contract-agent"><span class="ic">🤖</span><span>AI contract agent on M365</span></a>
+  <a class="nl" data-r="housekeeping-app" href="#housekeeping-app"><span class="ic"><img src="assets/hk-icon.svg" alt=""></span><span>Housekeeping app incident flow</span></a>
+  <a class="nl" data-r="facility-management" href="#facility-management"><span class="ic"><img src="assets/fm-icon.png" alt=""></span><span>Facility Management platform</span></a>
+  <a class="nl" data-r="yatra" href="#yatra"><span class="ic"><img src="assets/yatra-icon.png" alt=""></span><span>Yatra influencer itineraries</span></a>
+  <div class="sh">AI Playground</div>
+  <a class="nl" data-r="context-hub" href="#context-hub"><span class="ic">👩🏻‍💻</span><span>Context hub</span></a>
+  <a class="nl" data-r="word-pixie" href="#word-pixie"><span class="ic">🔖</span><span>Word Pixie</span></a>
+  <div class="sh">More</div>
+  <a class="nl" href="assets/resume.pdf" target="_blank" rel="noopener"><span class="ic">📄</span><span>Resume</span><span class="ext">↗</span></a>
+  <a class="nl" href="https://www.figma.com/design/X6XNopn6XaMYQq5249nv3E/Work-Exp-Deck?node-id=1-26&amp;t=a6TtX5izSeanF2Ff-1" target="_blank" rel="noopener"><span class="ic">🎨</span><span>Work Exp Deck</span><span class="ext">↗</span></a>
+</aside>
+<div class="scrim" id="scrim"></div>
+<div class="main">
+<header class="mbar"><button id="menuBtn" aria-label="Open menu">☰</button><span>Neelanjana Maity</span></header>
+
+<!-- ============================ HOME ============================ -->
+<section class="view" id="v-home" data-title="Portfolio">
+  <main class="page no-icon">
+    <h1 class="title">Hello there 👋</h1>
+    <p>I'm Neelanjana, a Product Designer with 6 years of experience across B2B SaaS and enterprise AI. I've worked in small to mid-scale startups, which has taught me to navigate ambiguous, complex problem spaces and drive them toward business-focused outcomes. Here’s my resume for more context</p>
+
+    <a class="fileblock" href="assets/resume.pdf" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
+      Resume2026.pdf
+    </a>
+
+    <ul style="margin-top:.6em">
+      <li>In my last stint, I worked as a Product Designer, creating patented white‑label solutions that enabled partners to build and ship their apps in the Microsoft ecosystem. Here’s a short deck with a quick glimpse of my work at Microsoft.</li>
+    </ul>
+    <p><a class="bookmark" href="https://www.figma.com/design/X6XNopn6XaMYQq5249nv3E/Work-Exp-Deck?node-id=1-26&amp;t=a6TtX5izSeanF2Ff-1" target="_blank" rel="noopener">
+      <svg width="14" height="20" viewBox="0 0 38 57"><path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19z"/><path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg>
+      Work Exp Deck</a></p>
+
+    <!-- AI Playground (inline gallery database) -->
+    <section class="db">
+      <div class="db-title">🦾&nbsp; AI Playground</div>
+      <div class="db-bar"></div>
+      <div class="gallery md">
+        <a class="card" href="#context-hub">
+          <div class="thumb"><img src="assets/ctx-video1-poster.jpg" alt="" loading="lazy"></div>
+          <div class="name"><span class="em">👩🏻‍💻</span><span>Context hub : <i>A sense making tool for designers.</i></span></div>
+        </a>
+        <a class="card" href="#word-pixie">
+          <div class="thumb"><img src="assets/wp-video-poster.jpg" alt="" loading="lazy" style="object-position:top center"></div>
+          <div class="name"><span class="em">🔖</span><span>Word Pixie -React Native app using Cursor and Claude</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Featured Work (inline gallery database) -->
+    <section class="db">
+      <div class="db-title">🧑🏻‍💻 Featured Work</div>
+      <div class="db-desc">Some of my featured work on Product Design</div>
+      <div class="db-bar"></div>
+      <div class="gallery lg">
+        <a class="card" href="#ai-contract-agent">
+          <div class="thumb"><img src="assets/clm-banner.webp" alt="" loading="lazy"></div>
+          <div class="name"><span>How I designed an AI contract agent that accelerates deal cycles and grows partner adoption on M365</span></div>
+        </a>
+        <a class="card" href="#housekeeping-app">
+          <div class="thumb"><img src="assets/hk-cover.png" alt="" loading="lazy"></div>
+          <div class="name"><img src="assets/hk-icon.svg" alt=""><span>How I improved Incident resolution flow in the Housekeeping app to drive Resolution rate and reduce Drop-offs</span></div>
+        </a>
+        <a class="card" href="#facility-management">
+          <div class="thumb"><img src="assets/fm-cover.png" alt="" loading="lazy"></div>
+          <div class="name"><img src="assets/fm-icon.png" alt=""><span>How I improved DAU and increased retention of a Facility Management platform ( Web )</span></div>
+        </a>
+        <a class="card" href="#yatra">
+          <div class="thumb"><img src="assets/yatra-thumb.png" alt="" loading="lazy"></div>
+          <div class="name"><img src="assets/yatra-icon.png" alt=""><span>How I introduced Influencer travel curated itineraries in Yatra ( a travel booking app ) to impact conversions and user engagement</span></div>
+        </a>
+      </div>
+    </section>
+
+    <h3>&nbsp;Feel free to reach out to me ⚡️</h3>
+    <ul>
+      <li>Contact No: - <a href="tel:+918861908249">8861908249</a></li>
+      <li>Email - <a href="mailto:maity15neelanjana@gmail.com">maity15neelanjana@gmail.com</a></li>
+    </ul>
+  </main>
+</section>
+
+<!-- ============================ AI CONTRACT AGENT ============================ -->
+<section class="view" id="v-ai-contract-agent" data-title="How I designed an AI contract agent…">
+  <img class="cover" src="assets/clm-cover.jpg" alt="">
+  <article class="page no-icon">
+    <h1 class="title">How I designed an AI contract agent that accelerates deal cycles and grows partner adoption on M365</h1>
+
+    <div class="props">
+      <div class="prop"><div class="k">≡ Core Problem</div><div>Copilot adoption was low among partner customers because procurement managers using CLM workflows in Microsoft 365 weren’t relying on it for contract review. They didn’t trust or see enough value in the LLM responses. Using Copilot often made the process slower instead of faster. Response didn’t map cleanly to their real issue in the contract. As a result, they reverted to their existing manual workflows</div></div>
+      <div class="prop"><div class="k">≡ What did i do ?</div><div>Designed an agentic contract‑renewal workflow in Teams with a CLM partner for procurement managers, aiming to reduce overall renewal cycle time by bringing key terms, risks, and actions into their daily workspace</div></div>
+      <div class="prop"><div class="k">≡ Impact made</div><div>Reduced time to prepare contracts for approval by <b>~60%.</b> Increased Monthly <b>active procurement users (MAU)</b> on the partner’s CLM agent inside M365</div></div>
+      <div class="prop"><div class="k">≡ Skills used</div><div>Product &amp; Domain knowledge, UX &amp; Interaction Design, AI &amp; System Thinking &amp; Stakeholder management</div></div>
+      <div class="prop"><div class="k">≡ Medium</div><div>Desktop</div></div>
+      <div class="prop"><div class="k">≡ Disclaimer</div><div>This work is confidential, so I’ve changed and simplified some details. The screens here are only meant to show the kind of solution I designed for the partner, without sharing any sensitive information</div></div>
+    </div>
+
+    <figure><img src="assets/clm-banner.webp" alt="AI contract agent banner"></figure>
+
+    <h2>💭 Why did it matter to solve ?</h2>
+    <ul>
+      <li>In 2024, Custom Copilots became powerful (generative answers, multilingual, voice) but mostly lived as pilots outside everyday Microsoft 365 workflows</li>
+      <li>Across our partner ecosystem, feedback from different channels showed the same pattern: copilots were tried, but rarely became part of daily, meaningful work</li>
+    </ul>
+    <div class="callout"><span class="ci">💡</span><div>under ~40% of licensed users touched Custom Copilots on a typical day, and most used them for shallow one-off queries</div></div>
+    <ul>
+      <li>Insights from research showed copilots were reactive, forgot context, couldn’t run multi-step workflows, and surfaced data instead of actually getting jobs done end-to-end, with or without human intervention at every step</li>
+    </ul>
+    <blockquote><i>This set the stage for a dedicated effort to evolve from isolated assistive copilots toward agentic experiences that can own and drive real work to completion.</i></blockquote>
+    <figure><img src="assets/clm-gru.webp" alt="" loading="lazy"></figure>
+
+    <h2>📝 Context</h2>
+    <p>We design an agentic workflow for a CLM partner inside M365 ecosystem, that can own and drive real work end-to-end, with humans looped in only when needed.</p>
+    <figure><video src="assets/clm-video1.mp4" controls playsinline preload="metadata"></video></figure>
+
+    <h2>🔎 What does a CLM platform do ?</h2>
+    <p>It’s an AI‑powered <b>CLM</b> platform that digitizes contracts, automates contracting workflows, and turns contract data into usable insights for revenue, cost, and risk decisions across the business.</p>
+    <p>This platform is used by legal, procurement, sales, finance, and IT teams at large enterprises to manage contracts collaboratively on a single platform</p>
+    <p>Procurement managers (along with legal and finance partners) use this CLM Copilot directly inside Microsoft 365 surfaces like Teams, Outlook, and Word.</p>
+    <p>Here’s how Procurement manager interacted with the CLM Copilot</p>
+    <figure><img src="assets/clm-journey.png" alt="" loading="lazy"></figure>
+
+    <h2>Understanding Problem space</h2>
+    <p>I ran a discovery session with the partner team to see how they were actually using Copilot in their day‑to‑day work and to uncover both challenges and opportunities</p>
+    <p>It quickly became clear that:</p>
+    <ul>
+      <li>while Copilot could summarize a contract and highlight issues, it stopped short of helping managers understand which contracts they should tackle first</li>
+      <li>They still had to hunt through each document line by line to locate the exact clause, even if Copilot had mentioned it in its response.</li>
+      <li>The issues themselves lacked basic signals—things like priority, type of risk, severity, or guidance on how to resolve them—so every review felt like starting from zero</li>
+      <li>Every time someone reopened a contract, the experience reset: Copilot didn’t retain context, didn’t show what had already been reviewed, and didn’t make the progress of the review visible</li>
+      <li>On top of that, users had to keep switching between different tools to verify details, which slowed them down so much that many eventually stopped using Copilot for this workflow altogether</li>
+    </ul>
+    <figure><img src="assets/clm-copilot-response.webp" alt="" loading="lazy"><figcaption>CLM Platforms copilot response</figcaption></figure>
+
+    <h2>🎯 Translating findings into opportunities</h2>
+    <p>I turned key pain points into concrete agent goals</p>
+    <details class="toggle"><summary><b>Show High risk contracts first to review</b></summary><div class="tb">
+      <p>User needs to know which renewals to tackle first</p>
+      <p>the agent surfaces high‑risk, soon‑to‑renew contracts and guides the workflow</p>
+      <p class="green"><b>Cutting time‑to‑prepare by getting them to decision‑ready faster</b></p>
+    </div></details>
+    <details class="toggle"><summary>Review and update the contract</summary><div class="tb">
+      <p>User needs to review risk and make changes</p>
+      <p>the agent runs a first‑pass risk check, suggests edits, and prepares an approval‑ready version.</p>
+      <p class="green"><b>Time‑to‑prepare shortens, increases Copilot engagement by keeping the whole flow inside M365</b></p>
+    </div></details>
+    <details class="toggle"><summary>Build trust through status update</summary><div class="tb">
+      <p>User needs confidence they won’t have to redo work</p>
+      <p>the agent logs every change and hands off a clean version for approval</p>
+      <p class="green"><b>Boosts adoption and ongoing usage because teams feel safe letting it handle more of the workflow</b></p>
+    </div></details>
+
+    <h2>Key Metrics we focused</h2>
+    <details class="toggle"><summary><b>Time‑to‑prepare for decisions</b></summary><div class="tb">
+      <p>How long it takes a procurement manager to get from a signal (renewal, issue, or request) to being “decision‑ready” with the right contracts, performance data, and options.</p>
+    </div></details>
+    <details class="toggle"><summary><b>Partner adoption of the CLM agent solution</b></summary><div class="tb">
+      <p>How many partner customers deploy and embed the CLM agent in their Microsoft 365 environment, and how widely it’s used by their procurement teams.</p>
+    </div></details>
+
+    <h2>🤖 How will CLM agent work ?</h2>
+    <p>We knew managers start their day in Outlook, Teams, and Word, so we designed the agent to meet them there—procurement managers can ask for help directly from the email, chat, or contract that’s already on their screen.</p>
+    <blockquote>We needed to see how the pieces of this agentic workflow would actually talk to each other, so I set up a simple n8n flow with a similar use case and dummy data to watch how they passed data, handled auth, and behaved step by step, which also surfaced important edge cases and error states early.</blockquote>
+
+    <h3>Understanding Agent’s Components work</h3>
+    <table class="simple">
+      <tr><td>What</td><td>Understanding Agent’s Components work</td></tr>
+      <tr><td>Prioritises high‑risk, soon‑to‑renew contracts</td><td>Uses portfolio‑level data from CLM + procurement systems to score risk and time‑to‑renewal.</td></tr>
+      <tr><td>Runs risk review and proposes clause changes</td><td>Calls CLM risk/playbook tools to scan the document and generate suggestions the user can accept, edit, or ignore</td></tr>
+      <tr><td>Hands off to Copilot to draft approval email</td><td>From Word/Outlook, passes the “approval‑ready” contract + summary to Copilot to draft an email to stakeholders</td></tr>
+      <tr><td>Keeps user reassured about what’s next</td><td>In M365 (Outlook/Teams/Word), shows which tasks are done, what’s coming next, and promises to surface new updates.</td></tr>
+    </table>
+    <figure><img src="assets/clm-architecture.png" alt="" loading="lazy"><figcaption>CLM Agent’s components</figcaption></figure>
+
+    <p>This is the user flow for how a manager uses the agentic system in this scenario :</p>
+    <div class="callout"><span class="ci">💡</span><div>Manager checks Outlook/Teams → agent surfaces riskiest contracts first → manager opens a contract in Word → risk playbook runs and flags clause‑level issues → manager reviews, fixes issues and updates the contract → continues until all issues are acceptable → sends for approval via an agent‑drafted email → Copilot takes over for routing/approvals → agent updates the manager on status, next steps, and promises to notify when things change.</div></div>
+
+    <h2>🎯 Decision points</h2>
+    <p>After aligning on manager goals, agentic opportunities, and the partner’s tech stack, the <b>design direction</b> was clear, and I translated those decisions into a set of concrete concepts for the workflow.</p>
+    <figure><img src="assets/clm-concepts.png" alt="" loading="lazy"><figcaption>Concept Explorations</figcaption></figure>
+
+    <h3>Concepts proposed</h3>
+    <ol>
+      <li>I leaned into a <b>canvas + conversational</b> pattern because plain chat threads often hide important context—a drawback I’d seen repeatedly while designing AI scenarios for different partners. Copilot’s “Pages” canvas solves this by pairing structured data with chat, so I followed the same mental model and combined the contract’s metadata and the agent’s review analysis in one place, so managers can scan key details and see flagged issues in context</li>
+      <li>Second concept, I proposed a tab structure where the “Risk analysis” tab shows the review report (issues, clause‑level findings, risk signals), and a separate “Performance” tab surfaces a few key KPIs and performance details pulled from the partner’s CLM dashboard.</li>
+      <li>This gives the manager focused views for “what’s wrong in this contract right now” versus “how this contract has been performing,” without overloading a single screen</li>
+      <li>Structuring it as tabs also makes it easier on the system: each tab can trigger its own API calls and load only the data that’s needed in that moment, instead of pulling everything upfront and putting unnecessary load on the backend.</li>
+    </ol>
+
+    <h3>Constraints</h3>
+    <p>The partner wanted a <b>lightweight pilot</b> of the agentic workflow first, to see how it performed with a few tenants and whether managers found real value in using it to review documents—before committing more engineering and rollout resources or betting on broad customer adoption.</p>
+    <h3>Tradeoff</h3>
+    <p>For the pilot, we focused the solution on the core job, helping managers review documents and resolve issues. Then planned to gradually enhance the agent’s capabilities and performance once it had been tested, validated, and rolled out more broadly across tenants.</p>
+
+    <h3>Agentic Experience</h3>
+    <details class="toggle"><summary><b>1. Starting from a contract signal</b></summary><div class="tb">
+      <p>A procurement manager notices a renewal email or spend alert in Outlook or Teams and opens it. The <b>CLM agent</b> automatically activates in that context, scanning the thread to surface the most important details and call out high‑risk renewal contracts directly in the email view.</p>
+    </div></details>
+    <figure><img src="assets/clm-outlook.png" alt="" loading="lazy"><figcaption>Agent surfaces riskiest contracts first</figcaption></figure>
+
+    <h3>The agentic experience in Ms-word is divided into 3 tabs</h3>
+    <p><b>Summary</b> - The Summary tab works like a canvas: it gives the user a larger, focused space to see the analysis, review the contract, and act on the issues the agent has flagged.</p>
+    <p><b>Chat</b> - Chat is the main conversation space where the user can ask questions, but it also shows the live status of the review—what’s done, where the agent ran into issues, and where the user had to step in or reload.</p>
+    <p><b>Activity</b> - is a running log of everything that happened—what the agent did, what the user did, and when—so there’s a clear, auditable history that helps build trust and a sense of control over the agent’s actions.</p>
+    <figure><img src="assets/clm-tabs.png" alt="" loading="lazy"><figcaption>Explanation of the tabs and it’s purpose</figcaption></figure>
+
+    <h3>Pushback from Stakeholders</h3>
+    <p><b>Order of the tabs</b></p>
+    <p>Partner tech team pushback was mostly about the <b>tab order</b> (“Summary, Chat, Activity”). The partner tech team felt we should follow the usual LLM pattern and put Chat first, then let the model answer in chat with a summary and add a button to open the detailed summary view, especially since the summary needed time to pull data from multiple APIs.</p>
+    <p>I agreed with the concern but brought it back to the manager’s real job: they’re here to <b>review a contract quickly</b>, not to “start a chat.”</p>
+    <ul>
+      <li>For them, the Summary tab is the main workspace, because it shows the playbook review and flagged issues right next to the document, which also matches how CLM power users already work.</li>
+      <li>So we kept Summary as the default tab, added a clear loading state while data loads, and discussed doing some work in the background (like starting the analysis early or reusing recent results) so managers land straight in the high‑value view without an extra click</li>
+    </ul>
+    <p><b>Activity tab</b></p>
+    <p><b>Pushback I Faced</b></p>
+    <ul>
+      <li>PM and engineering felt a full Activity tab was <b>over‑scoped for a pilot</b> whose primary goal was to prove time‑savings and outcome impact, not deliver full observability.</li>
+      <li>They were concerned about <b>engineering and infra cost</b>: proper activity logging needs extra storage, APIs, permissions, and UI work.</li>
+      <li>They also highlighted <b>model and token constraints</b>: reconstructing long interaction histories would stress current context windows and increase token usage.</li>
+    </ul>
+    <p><b>What I Did and Why</b></p>
+    <ul>
+      <li>I agreed that, for v1, a heavy Activity surface would slow us down without clearly improving the pilot’s core success metrics.</li>
+      <li>At the same time, I did not want to compromise on <b>basic transparency</b> for managers and compliance—users still need to see what the AI has done to trust the system.</li>
+      <li>I reframed the solution to a <b>lightweight “View activity” dropdown</b> in the Summary, showing only the key steps the agent has taken up to the current stage.</li>
+      <li>This pattern fits within current tech and token limits, is much easier to implement, and still clearly marks where AI intervened versus what humans changed.</li>
+    </ul>
+    <p><b>Trade‑Offs I Made</b></p>
+    <ul>
+      <li>I traded a <b>full, granular audit surface</b> (every micro‑event, filters, export, deep investigation) for a concise, human‑readable history that can ship in the pilot.</li>
+      <li>I accepted that <b>power users and compliance teams</b> won’t get all the advanced controls they might eventually want, in exchange for broad trust and clarity now.</li>
+      <li>I consciously balanced <b>design ambition with product strategy</b>, choosing a thin slice that keeps PM and engineering onboard while preserving user advocacy and leaving a clear path to grow into richer audit logging later</li>
+    </ul>
+    <figure><img src="assets/clm-activity.png" alt="" loading="lazy"><figcaption>Activity - A lighter interaction pattern</figcaption></figure>
+
+    <details class="toggle"><summary><b>2. Agent gathers the right contracts and data - View flagged issues and update clauses</b></summary><div class="tb">
+      <p>Once the manager opens the contract in Word, the agent understands the intent (“prepare for this renewal”) and automatically pulls the relevant contract versions, key clauses, performance data, and upcoming dates from CLM and procurement systems.</p>
+    </div></details>
+    <figure><img src="assets/clm-f03.png" alt="" loading="lazy"><figcaption>Risk playbook tool runs and flags clause‑level issues</figcaption></figure>
+    <ul>
+      <li>I defined how the risk buckets behave end‑to‑end—how clicking a bucket jumps you to the right clause in the doc, how color and hierarchy communicate severity, and how managers can quickly scan and clear issues before sending a contract for approval.</li>
+      <li>On the tech side, I sat with the engineering team to map existing APIs and endpoints, understand which batch calls power which parts of the UI, and simplify the design so related data could be grouped in fewer calls. That let us keep the interaction smooth for managers while staying realistic about latency and backend complexity.</li>
+    </ul>
+    <figure><img src="assets/clm-versions.png" alt="" loading="lazy"><figcaption>Exploration of Risk buckets</figcaption></figure>
+    <ul>
+      <li>Here’s how I took the partner’s playbook review response and <b>reframed it around the procurement manager’s goals</b>; the right side of the screen shows how each data point is broken down and mapped into that decision‑ready view.</li>
+    </ul>
+    <figure><img src="assets/clm-source.webp" alt="" loading="lazy"><figcaption>Explanation of Risk buckets</figcaption></figure>
+    <ul>
+      <li>There are three levels—Not acceptable (the riskiest clauses), Needs review, and Acceptable—and each issue shows the current wording under “Current clause” plus a “Suggestion” that includes both the reasoning and the recommended language, pulled from that company’s playbook, which the user can expand if they want more context.</li>
+      <li>Managers can accept, edit, or dismiss each suggestion; once they change a clause, the risk review needs to be rerun so the issue can be reclassified into the right bucket</li>
+      <li>Each issue also shows a type and a status so managers and approvers can quickly see what kind of risk it is and whether it has already been handled, edited, or still needs action</li>
+    </ul>
+    <figure><img src="assets/clm-types.png" alt="" loading="lazy"><figcaption>3 Types of Risk buckets and it’s issue status</figcaption></figure>
+
+    <p><b>3. Agent helps with follow‑through - Review and send for approval</b></p>
+    <p>Once all clauses are reviewed and published, the <b>agent</b> guides the hand‑off. It prompts the owner to either quickly review the highlighted changes or send the contract straight into the approval workflow, and drafts follow‑ups (supplier email, stakeholder summary, legal notes) for the manager to edit and approve before anything is sent.</p>
+    <p>When a manager edits clauses (in Summary or Word), the agent just flags them as changed, then batches all edited clauses into one risk check when they hit “Review changes,” and again before “Send for approval,” warning them if anything still looks risky</p>
+    <h3>Tradeoff</h3>
+    <p>For v1 we chose this batch approach instead of real‑time checks to avoid lots of tiny model calls, latency, and throttling, and can move toward more real‑time behaviour as models and infrastructure get faster and cheaper.</p>
+    <figure><video src="assets/clm-video2.mp4" controls playsinline preload="metadata"></video></figure>
+
+    <h2>Listing all the tradeoffs</h2>
+    <ul>
+      <li>For the pilot, we scoped the agent to one clear job: surface risky renewals and walk managers to “ready for approval” inside Word using existing Icertis data and workflows.</li>
+      <li>We avoided a separate performance module and instead pulled key signals (spend, usage, SLA issues) into the same canvas, reducing UX and integration overhead.</li>
+      <li>We treated latency and cost as hard constraints: the full multi‑step agent runs only on large, high‑risk contracts, with lighter summaries for everyday deals.</li>
+      <li>To stay within legal’s risk tolerance, the agent is “suggest‑only”: it proposes clause changes and routes, but humans explicitly approve before workflows or contracts are updated.</li>
+    </ul>
+
+    <h2>Impact</h2>
+    <p>We defined an evaluation structure to measure the agent’s performance across procurement outcomes and partner adoption</p>
+    <details class="toggle"><summary>Faster renewals: managers go from alert to “ready for approval” in one Word view, cutting prep time by ~40–80%.</summary><div class="tb">
+      <p>Managers handle more renewals per week, with less context switching and fatigue</p>
+      <p>Legal/procurement throughput goes up, renewal risk goes down, and time-to-close shortens</p>
+      <p>At the same time, risky or under‑used contracts are flagged for renegotiation, reducing exposure and cutting unnecessary spend</p>
+      <p>Higher MAU: keeping the workflow in Word drives more monthly active procurement users on the partner’s CLM agent</p>
+    </div></details>
+
+    <h2>Wins, gaps and what’s next</h2>
+    <ul>
+      <li>We partnered with our CLM provider to bring an agentic renewal flow into Microsoft 365, so managers can stay in Word/Teams and cut prep time from about 3–4.5 hours to roughly 1–2 hours per renewal.</li>
+      <li>We piloted it with new tenants, used their feedback to shape what we built next, and gave our partner a solid foundation to grow deeper renewal scenarios and integrations</li>
+      <li>While this pilot focused on renewals, the same agentic foundation could later expand to other stages of the contract lifecycle (drafting, approvals, obligations) and support more contracts in parallel with deeper CLM–Microsoft integration and better research on existing power users</li>
+    </ul>
+    <h3>Gaps</h3>
+    <ul>
+      <li>Adoption issue - We optimized for new users, and missed the disruption to existing ones</li>
+      <li>More evolved agentic workflow - We shipped a single‑contract flow into a multi‑contract world</li>
+    </ul>
+
+    <h2>Takeaways</h2>
+    <ul>
+      <li>Design AI so the human and assistant roles are very clear, and the AI slips into existing habits and workflows instead of demanding a whole new way of working.</li>
+      <li>Use quick, semi‑real prototypes (vibe coding) to turn patterns into something engineers can react to early, surface feasibility questions, and converge on a direction faster.</li>
+      <li>Always design the transition, not just the new model, how people move from the old experience to the new one: how they discover the change, how their current workflows map over, and what support or fallback they have during that shift.</li>
+    </ul>
+    <p style="margin-top:1.5em"><b>Thanks for giving this case study a read 😄</b></p>
+  </article>
+</section>
+
+<!-- ============================ HOUSEKEEPING ============================ -->
+<section class="view" id="v-housekeeping-app" data-title="Housekeeping app" data-icon="assets/hk-icon.svg">
+  <article class="page">
+    <div class="page-icon"><img src="assets/hk-icon.svg" alt=""></div>
+    <h1 class="title">How I improved Incident resolution flow in the Housekeeping app to drive Resolution rate and reduce Drop-offs</h1>
+
+    <figure><img src="assets/hk-cover.png" alt=""></figure>
+
+    <h2>📱About Matrix - Cleaning command and control center</h2>
+    <p><b>MATRIX</b> is an end-to-end <b>Digital Cleaning Platform that p</b>rovides a holistic solution to all cleaning woes. It helps to bring all the stakeholders to one single platform and democratize information among them viz., Properties, Facility Management (FM), Cleaning, and Hygiene companies.</p>
+    <p><b>In this project, I'll be concentrating on streamlining the cleaner's journey from logging into a shift to resolving incidents ( issues) in a building.</b></p>
+    <p><b>How does it work?</b></p>
+    <p>Each property has Property or Facility managers under whom the cleaners work. FM manager creates shifts and assigns tasks. Incidents are issues that are either reported by sensors ( presented in a zone) or by users. Sometimes there are open tasks and Incidents which are produced in a Property that the cleaners can take up when they are free.</p>
+    <p><b>The typical Journey of a Cleaner in a Housekeeping App includes :</b></p>
+    <ol>
+      <li>They can log into shifts.</li>
+      <li>They can resolve incidents assigned to them</li>
+      <li>They can carry out tasks given to them in a zone.</li>
+    </ol>
+    <figure><img src="assets/hk-journey.png" alt="" loading="lazy"></figure>
+
+    <h2>🤔 Understanding the problem space:</h2>
+    <p>The housekeeping app’s main aim is to help cleaner complete all the tasks in a shift. We noticed that</p>
+    <ul>
+      <li>2-3 out of the 10 cleaners are logging in and resolving incidents assigned to them.</li>
+      <li>Out of 5 incidents, cleaners only resolved 2 or 3.</li>
+    </ul>
+    <p>This is a serious issue because it not only affects the churn rate but also defeats the purpose of the app.</p>
+
+    <h2>🎯 <b>We wanted to improve two key business metrics</b></h2>
+    <ol>
+      <li><b>Incident Resolution - </b>We wanted cleaners to provide more clarity regarding incidents and tasks during their ongoing shifts. Our goal was to simplify the entire process of selecting and resolving incidents.</li>
+      <li><b>Reduce Drop-offs </b>- Our goal was to improve the performance of cleaners by providing them with information about the next incidents or tasks they need to complete during their shift.</li>
+    </ol>
+    <figure><img src="assets/hk-screens.png" alt="" loading="lazy"></figure>
+
+    <h2>🔍 <b>Problem Identification</b></h2>
+    <ul>
+      <li>After understanding the problem space, I evaluated the incident resolution flow to understand what kinds of problems users face at each part of their journey to complete incidents. I mapped these across different parameters in the user journey map to proceed to the next stage.</li>
+      <li>We conducted contextual Enquiry to validate these assumptions and understand the user’s current behavior, needs, and goals.</li>
+    </ul>
+    <details class="toggle"><summary><b>These are the pain points we discovered:</b></summary><div class="tb">
+      <ul>
+        <li>Takes time to resolve incidents.</li>
+        <li>Unable to determine which incidents to prioritize.</li>
+        <li>Not aware of remaining shifts in a day.</li>
+        <li>Not able to log into shifts sometimes as the manager is not able to create shifts for some reason</li>
+        <li class="gray">Not able to communicate with the manager in case of any issues.</li>
+        <li class="gray">Lack of interest to resolve incidents through the app.</li>
+        <li class="gray">Difficult to charge phones while on shift</li>
+      </ul>
+    </div></details>
+    <p>We discovered these scenarios that needed improvement through our research, but we focused on user goals that impacted business metrics.</p>
+    <p>Once we identified the problems, I used 5HWs to figure out the root cause of these.</p>
+    <p>For eg one of the insights was:</p>
+    <p>“ <b>Cleaners were not able to decide fast where to tap after logging into shift “</b>:</p>
+    <details class="toggle bg-gray"><summary><b>Why?</b></summary><div class="tb">
+      <ul><li>The current design does not provide information on the number of "no" incidents and tasks during a shift. Instead, it displays different categories of tasks and incidents that are not useful at this stage. This can lead to time wastage since it does not indicate where to focus first.</li></ul>
+    </div></details>
+    <p></p>
+    <details class="toggle bg-purple"><summary><b>How might we provide clarity to the cleaners about the incidents and tasks in a shift?</b></summary><div class="tb">
+      <ul>
+        <li>Give them a list of to-dos once they log in to shift.</li>
+        <li>Allow them to understand all the details of the incident and tasks to take a decision.</li>
+        <li>Give more focus to the “Today’s incident” &amp; “ Today’s task “ so that cleaners are able to understand better where to focus</li>
+      </ul>
+    </div></details>
+    <p style="margin-top:1em">In this way, I was able to understand the root cause of the problems. The user journey further helped me to understand to identify the goals and pain points of the cleaners, giving me a clear direction to follow.</p>
+    <p>Since Matrix did not have any direct competitors, I looked at applications and studied the design patterns that served similar use cases to the one we were trying to solve.</p>
+    <p>Understanding the user journey also helped me identify the edge cases that I needed to consider while brainstorming solutions. Each shift, incident, and task card had to go through several rounds of iteration as it was crucial to determine the significance of each data point in these cards.</p>
+    <p>During this time, we revamped our design system for both web and mobile. I made significant contributions to building the system.</p>
+
+    <h3>👇 Solutions proposed</h3>
+    <p><b>1. Changes in the Home screen</b></p>
+    <figure><img src="assets/hk-home.png" alt="" loading="lazy"></figure>
+    <details class="toggle"><summary>Shift card - 1</summary><div class="tb">
+      <ul>
+        <li>We have noticed that the cleaners are not logging into their shifts. To address this, I worked on <b>improving the information hierarchy within the shift card.</b> This involved understanding the major data points that cleaners need while working their shifts.</li>
+        <li>I improved the shift card by giving more importance to the status of the shift. The timer starts 15 minutes before the shift begins. Additionally, I added two lines related to the status of the shift to provide more context about the situation. These lines change dynamically based on the status of the shift.</li>
+        <li>The term "Break summary" suggests that the information is only about breaks, when in fact it covers the entire shift. To give more clarity to the content, I changed the name of the button to "View Shift Details".</li>
+        <li>We have introduced a use case where cleaners can log in to unscheduled shifts. These shifts are not bound by specific times and can be started at any time. Cleaners can work on any one type of shift at a given time, according to the requirements of a property manager. The unscheduled shift is given more importance if there are no scheduled shifts.</li>
+      </ul>
+      <figure><img src="assets/hk-shift-cards.png" alt="" loading="lazy"></figure>
+    </div></details>
+    <details class="toggle"><summary>Incidents &amp; Tasks section - 2</summary><div class="tb">
+      <ul>
+        <li>In the old design, there are numerous sections under "Incident &amp; Tasks". While categorizing the sections may have been intended to make navigation easier, it leads to confusion as to where to start.</li>
+        <li>These categories also do not include important details such as the escalation level. This information is crucial for cleaners as it allows them to resolve issues more quickly.</li>
+        <li>In the current design, the sections for incidents and tasks are grouped together under Work order. Cleaners can click on this card to view additional sections.</li>
+      </ul>
+    </div></details>
+    <details class="toggle"><summary>Today’s Incident &amp; Tasks - 3</summary><div class="tb">
+      <ul>
+        <li>In the old design, this section was kept at the bottom. However, in my understanding, this section should be placed next to the shift, as it provides direction to the cleaners regarding where to go.</li>
+        <li>Incidents detected by sensors in a property should be given high priority and resolved as soon as possible. To facilitate this, I have repositioned and included all important data points in the incident card to help cleaners understand the situation better.</li>
+      </ul>
+    </div></details>
+    <figure><img src="assets/hk-incident-cards.png" alt="" loading="lazy"></figure>
+
+    <p style="margin-top:1.5em"><b>2. Changes in the Incident list screen</b></p>
+    <figure><img src="assets/hk-list.png" alt="" loading="lazy"></figure>
+    <details class="toggle"><summary>Filters - 1 &amp; 2</summary><div class="tb">
+      <ul>
+        <li>Filters in the incident list screen: We noticed that cleaners were having difficulty figuring out which task to start with. To address this, I improved the filters in the incident list screen. This change has helped cleaners to quickly identify and begin their tasks.</li>
+        <li>In the old design, the filters were located at the top. As a cleaner, it was difficult to understand what these icons meant and to access them easily.</li>
+        <li>I moved the filters to the top of the incident list to make them more accessible to the cleaners.</li>
+      </ul>
+    </div></details>
+    <details class="toggle"><summary>Search bar &amp; No: of Incident indicator - 1 &amp; 2</summary><div class="tb">
+      <ul><li>To improve the list screen experience, I added a search bar and indicator. The search bar allows the cleaner to easily search for any particular incident. The indicator shows how many incidents are currently visible in the viewport.</li></ul>
+    </div></details>
+
+    <p style="margin-top:1.5em"><b>3. Changes in the Incident Details screen</b></p>
+    <figure><img src="assets/hk-details-1.png" alt="" loading="lazy"></figure>
+    <figure><img src="assets/hk-details-2.png" alt="" loading="lazy"></figure>
+    <details class="toggle"><summary>1st part of the Incident screen - 1</summary><div class="tb">
+      <ul>
+        <li>In the current design, I have maintained consistency with the layout of the incident card. The duration of an incident is around 15 minutes, so it makes more sense to display the duration instead of the due date.</li>
+        <li>The sensors capture an image of the anomaly. It makes sense to include the reported incident image here so that the cleaner can see the severity of the incident.</li>
+      </ul>
+    </div></details>
+    <details class="toggle"><summary>2nd part of the Incident screen - 2</summary><div class="tb">
+      <ul><li>In the old design, there were 3 tabs that divided important information. Since cleaners are on a time-bound schedule, it is important to have all the necessary details visible at once. For eg: Adding an attachment is an important part of resolving an incident.</li></ul>
+    </div></details>
+
+    <p style="margin-top:1.5em"><b>4. Upcoming incidents and shifts:</b></p>
+    <p>One major issue we noticed is that cleaners are not using the app to keep track of their tasks. To address this, I added a new section that shows upcoming incidents and shifts for the cleaner. This helps them better understand their upcoming tasks and stay on top of their work.</p>
+    <figure><img src="assets/hk-upcoming.png" alt="" loading="lazy"></figure>
+    <figure><img src="assets/hk-next.png" alt="" loading="lazy"></figure>
+
+    <h2>📲 Here is the improved flow</h2>
+    <figure><img src="assets/hk-flow.gif" alt="Improved flow animation" loading="lazy"></figure>
+
+    <h2>👀 Impact</h2>
+    <ol>
+      <li>We noticed a <b>significant increase in the number of cleaners</b> clocking shifts in the app.</li>
+      <li><b>The percentage of cleaners resolving their incidents increased</b>, indicating that cleaners were able to find incidents and tasks.</li>
+    </ol>
+
+    <h2>💡Key Learnings</h2>
+    <ol>
+      <li>During this process, I gained knowledge on how to recognize opportunities from user problems and create workable solutions.</li>
+      <li>This project also helped me gain the confidence to approach complex problems with logical reasoning.</li>
+      <li>I came to understand that product design is a collaborative process that involves a cycle of feedback and iteration to refine and improve the design.</li>
+    </ol>
+    <h3 style="margin-top:2em">Thank you for giving it a read!</h3>
+  </article>
+</section>
+
+<!-- ============================ FACILITY MANAGEMENT ============================ -->
+<section class="view" id="v-facility-management" data-title="Facility Management platform" data-icon="assets/fm-icon.png">
+  <div class="cover" style="background:#f4eee5"></div>
+  <article class="page has-cover">
+    <div class="page-icon"><img src="assets/fm-icon.png" alt=""></div>
+    <h1 class="title">How I improved DAU and increased retention of a Facility Management platform ( Web )</h1>
+
+    <figure><img src="assets/fm-cover.png" alt=""></figure>
+
+    <h2>💻 About Matrix Web Platform</h2>
+    <p><b>MATRIX</b> is an end-to-end <b>Digital Cleaning Platform that</b> brings you a holistic solution to all cleaning woes. This platform helps Facility Managers in the efficient management and organization of tasks. It ensures that everything runs smoothly and is completed in a timely manner.</p>
+    <p>With MATRIX, facility managers can easily keep track of their team's progress and ensure that everything is up to standard.</p>
+
+    <h2>📝 Defining the Problem</h2>
+    <p>Matrix has different modules that cater to specific user goals. Two of the main modules are:</p>
+    <ol>
+      <li><b>Schedule - </b>where managers create shifts for cleaners and receive real-time updates on them.</li>
+      <li><b>Taskboard</b> - Where managers can see real-time updates about the incidents &amp; task</li>
+    </ol>
+    <p>Although these modules are available, we have observed that FM managers are not using them regularly. To understand the current behavior, we conducted usability testing with the users.</p>
+    <details class="toggle"><summary>Insights we got are:</summary><div class="tb">
+      <ul>
+        <li>When creating multiple shifts in a single day for many cleaners, it is difficult for managers to keep track of the performance of each activity in each zone.</li>
+        <li>Managers struggle to focus on a specific zone when needed.</li>
+        <li>A lot of time is wasted figuring out the status of each incident and task.</li>
+      </ul>
+    </div></details>
+
+    <h2>🎯 Key Business metrics targeted</h2>
+    <ol>
+      <li>Daily Active users - We understood that we need to address these insights in order to improve engagement with the product on a daily basis.</li>
+      <li>Retention - We wanted FM managers to keep coming back to use the features more often to manage their time and activity better.</li>
+    </ol>
+
+    <h2>🤯 <b>How I approached the problem</b></h2>
+    <p>We realized that implementing this feature would significantly improve the platform's usability. The obvious solution was to build a module that would provide an overview of how each zone is performing. However, before proceeding with the implementation, I wanted to understand the core problem behind these insights. Therefore, I had several discussions with teams to determine where this feature was most needed.</p>
+    <details class="toggle"><summary>Some of the questions I asked were:</summary><div class="tb">
+      <ul>
+        <li>In which areas do we need this feature the most?</li>
+        <li>How will this feature optimize the journey of the FM manager?</li>
+        <li>How can we provide managers with an overview of the zones so that they can manage their time efficiently?</li>
+      </ul>
+    </div></details>
+    <p>To figure out the answers, I analyzed the interview notes :</p>
+    <figure><img src="assets/fm-interviews.png" alt="" loading="lazy"></figure>
+    <p>From these insights, I carved out the user journey to uncover pain points and goals at different stages</p>
+
+    <h2>⚡️ <b>Brainstorming for Ideas</b></h2>
+    <p>During the brainstorming phase, we were unsure of where to place the feature. We had trouble deciding between two locations that we thought would be most helpful for managers.</p>
+    <p>After much discussion, we concluded that the Schedule tab would be the best option. This makes more sense for managers, as they can quickly view task and incident details after creating a shift.</p>
+    <p><b>Iterations</b></p>
+    <p>While iterating, I looked at many products that cater to the use cases I aim to solve. With each iteration, I covered all the goals of the FM manager.</p>
+    <ol>
+      <li>In this iteration, I attempted to display all activities happening in a particular zone in a hover state. However, I soon realized that this design is not scalable on many levels and is not technically feasible.</li>
+    </ol>
+    <figure><img src="assets/fm-iter1.png" alt="" loading="lazy"></figure>
+    <ol start="2">
+      <li>In this iteration, I separated the tasks and incidents and displayed more information in the sidebar. However, after receiving feedback, I realized that this design still lacked clarity regarding when and where the activities are taking place.</li>
+    </ol>
+    <figure><img src="assets/fm-iter2.png" alt="" loading="lazy"></figure>
+    <ol start="3">
+      <li>In this iteration, I took a timeline approach to show the activities happening throughout the day. Since it was important for managers to see the details of each and every incident and task. I incorporated another sidebar to show the relevant information.</li>
+    </ol>
+    <figure><img src="assets/fm-iter3-1.png" alt="" loading="lazy"></figure>
+    <figure><img src="assets/fm-iter3-2.png" alt="" loading="lazy"></figure>
+
+    <h2>👇 Final Solution</h2>
+    <figure><img src="assets/fm-final.gif" alt="Final solution animation" loading="lazy"></figure>
+
+    <h2>👀 Impact</h2>
+    <ol>
+      <li>We noticed that Managers’<b> engagement on the platform had increased significantly.</b></li>
+      <li>We solved more edge cases related to this feature after it was pushed, which showed us how valuable this view is to the Managers.</li>
+      <li>We have noticed an increase in the percentage of managers using our platform daily.</li>
+    </ol>
+
+    <h2>📝 Key Takeaways</h2>
+    <ol>
+      <li>I developed my design process and learned that every project presents its own unique challenges.</li>
+      <li>This project helped me develop my skills in identifying core problems by looking beyond suggested solutions.</li>
+      <li>This project also helped me improve my user interview skills.</li>
+    </ol>
+    <h3 class="yellow" style="margin-top:2em">Thank you for giving it a read!</h3>
+  </article>
+</section>
+
+<!-- ============================ YATRA ============================ -->
+<section class="view" id="v-yatra" data-title="Yatra" data-icon="assets/yatra-icon.png">
+  <img class="cover" src="assets/yatra-banner.png" alt="">
+  <article class="page has-cover">
+    <div class="page-icon"><img src="assets/yatra-icon.png" alt=""></div>
+    <h1 class="title">How I introduced Influencer travel curated itineraries in Yatra ( a travel booking app ) to impact conversions and user engagement</h1>
+    <p>Please click on this link to view the case study: <a href="https://t.ly/daPX" target="_blank" rel="noopener">https://t.ly/daPX</a></p>
+    <figure><a href="https://t.ly/daPX" target="_blank" rel="noopener"><img src="assets/yatra-thumb.png" alt="Yatra case study thumbnail"></a></figure>
+  </article>
+</section>
+
+<!-- ============================ CONTEXT HUB ============================ -->
+<section class="view" id="v-context-hub" data-title="Context hub" data-emoji="👩🏻‍💻">
+  <article class="page">
+    <div class="page-icon">👩🏻‍💻</div>
+    <h1 class="title">Context hub : <i>A sense making tool for designers.</i></h1>
+
+    <p><i>One place to see the reasoning behind product decisions, instead of hunting for it across ten different tools.</i></p>
+
+    <h2><b>What it does</b></h2>
+    <p>As a designer, the hardest part of a decision usually isn't the decision itself. It's reconstructing the context around it first.</p>
+    <p>🤯 When I sit down to make a specific trade-off, I need to know: what did leadership imply for the UX, what feedback patterns showed up and from whom, what did engineering ship that constrains or enables the UI, and what did I conclude in past meetings that I still owe a next step on.</p>
+    <p>🔎 That reasoning lives everywhere at once: Slack, Gmail, meeting notes, tickets, Figma comments, docs, and ad-hoc chats. These tools were all meant to make work easier, but together they just created more places to look. So before I can even decide, I've already spent my energy just gathering context. That's cognitive load I pay every single time.</p>
+    <p><b>💡Context Hub is my answer to that.</b> It pulls those scattered signals into one place and keeps the full thread behind each one, so I can spend my attention interpreting the decision instead of excavating it.</p>
+    <p>The whole product is built around a single idea, the <b>context card</b>: one decision or insight with the evidence still attached. You scan them in a feed, filter down with a simple bar (category, date, priority, status), and click into any one to see the full story.</p>
+    <figure><video src="assets/ctx-video1.mp4" poster="assets/ctx-video1-poster.jpg" controls playsinline preload="metadata"></video></figure>
+    <p>Link to the prototype : <a href="https://contexthub-one.vercel.app/" target="_blank" rel="noopener">https://contexthub-one.vercel.app/</a></p>
+
+    <h2><b>What each component does</b></h2>
+    <h3><b>Context cards</b></h3>
+    <ul>
+      <li>The context card is the core unit of the whole product, and the most important thing to understand about Context Hub.</li>
+      <li>Each card is a single decision or signal, but it never loses its origin. On the card itself you see the title, its priority and status at a glance, when it happened, a short description, and the actual sources it came from (shown as app icons, so you can trace any claim back to the real Slack message, ticket, or email). You can also drop your own note directly on the card.</li>
+      <li><b>The detail page</b> is where a card opens up. It holds the full decision on one side and its <b>related signals</b> on the other: the meetings, PRs, threads, and feedback connected to that decision, each with its own context (date, who was involved, what was concluded). You can expand each one, reveal more, and add notes as you go.</li>
+    </ul>
+    <figure><video src="assets/ctx-video2.mp4" controls playsinline preload="metadata"></video></figure>
+    <p><b>💪🏻 How it helps me:</b> this is the real payoff. Instead of "I remember we talked about this somewhere," I see the entire reasoning chain for a decision in one view, with the evidence intact and my own interpretation attached. Revisiting a decision months later stops being guesswork.</p>
+
+    <h3><b>Recently Updated &amp; Agenda cards</b></h3>
+    <p>These two sit at the top of the dashboard and answer the first two questions I have every morning: <i>what changed</i> and <i>what do I owe next.</i></p>
+    <ul><li><b>Recently Updated</b> shows what just moved across my connected tools, so I get one honest catch-up instead of opening five apps.</li></ul>
+    <figure><img src="assets/ctx-recent.png" alt="Recently Updated card" loading="lazy"></figure>
+    <ul><li><b>Agenda</b> is my live task list. I can hover a row to reveal quick actions, check an item off (it strikes through), or clear it entirely.</li></ul>
+    <figure><video src="assets/ctx-video3.mp4" controls playsinline preload="metadata"></video></figure>
+    <p><b>💪🏻 How it helps me:</b> together they turn "did I miss anything, and what's on me" into something I answer the moment I open the app, not after twenty minutes of scanning threads.</p>
+  </article>
+</section>
+
+<!-- ============================ WORD PIXIE ============================ -->
+<section class="view" id="v-word-pixie" data-title="Word Pixie" data-emoji="🔖">
+  <div class="cover" style="background:linear-gradient(120deg,#ffd6e0 0%,#e3d4ff 45%,#c9f1ff 100%)"></div>
+  <article class="page has-cover">
+    <div class="page-icon">🔖</div>
+    <h1 class="title">Word Pixie -React Native app using Cursor and Claude</h1>
+    <div class="props">
+      <div class="prop"><div class="k">≡ Use case</div><div>Built a personal vocabulary that helps users capture, understand, and organize new words, phrases, and idioms they discover while reading, studying, or in daily conversations.</div></div>
+    </div>
+
+    <p>I built a personal vocabulary React Native app using Cursor and Claude, that helps users capture, understand, and organize new words, phrases, and idioms they discover while reading, studying, or in daily conversations.</p>
+    <figure><video src="assets/wp-video.mp4" poster="assets/wp-video-poster.jpg" controls playsinline preload="metadata" style="max-height:640px;margin:0 auto"></video></figure>
+    <p>Oftentimes, I find myself in that awkward situation where I want to use a specific word in a context, but it’s always on the tip of my tongue and never quite makes it out. So I built this app. Every word, expression, or idiom you come across can be saved with its meaning, tagged by context, and revisited later through search and themed collections</p>
+    <p>Here’s how you can use this app :</p>
+    <p>1. You can look up the meaning of any word, phrase, or sentence and save it in your vocabulary. You can either keep it general or group it into themed collections. (Video 1)</p>
+    <p>2. You can snap a photo of a book page, article, or any printed text and save it. The app extracts the text so you can reuse quotes anywhere you like, from meeting notes to WhatsApp messages. (Video 2)</p>
+    <p>Here’s what I learned:</p>
+    <p>1. Always have a Plan B (and C, D, E). Instead of trusting one dictionary API, I wired up five free ones. If the first can't find the word, it tries the next, and the next. If all of them miss, you can just paste the meaning yourself. Nothing breaks, nothing costs money</p>
+    <p>2. Don't call an API until you actually need to. At first, the app tried to read text from every photo the moment it was saved. That was slow and kept hitting free-tier limits. Now it only runs when you tap "Scan text", and it remembers the result, so it never does the same work twice.</p>
+    <p>3. Save locally first, sync to the cloud later. The app saves everything on your phone the moment you add it, so it works even with no internet. When you're online, it quietly copies things to the cloud in the background. Anything you added offline gets synced the next time you're connected. Your words show up on every device, and nothing ever gets lost.</p>
+    <p>This was a fun exercise that helped me dive into a bunch of new concepts and practice ideas I’d first encountered while working with dev teams across different orgs.</p>
+  </article>
+</section>
+
+</div>
+
+<script>
+(function(){
+  var order=['ai-contract-agent','housekeeping-app','facility-management','yatra','context-hub','word-pixie'];
+  var names={'ai-contract-agent':'AI contract agent','housekeeping-app':'Housekeeping app','facility-management':'Facility Management platform','yatra':'Yatra itineraries','context-hub':'Context hub','word-pixie':'Word Pixie'};
+  var groups={'context-hub':'AI Playground','word-pixie':'AI Playground'};
+
+  // prev / next footers on project pages
+  order.forEach(function(id,i){
+    var art=document.querySelector('#v-'+id+' article'); if(!art) return;
+    var f=document.createElement('div'); f.className='page-footer';
+    var prev=order[i-1], next=order[i+1];
+    f.innerHTML='<a href="'+(prev?'#'+prev:'#home')+'">← '+(prev?names[prev]:'Portfolio')+'</a>'+
+                '<a href="'+(next?'#'+next:'#home')+'">'+(next?names[next]:'Back to Portfolio')+' →</a>';
+    art.appendChild(f);
+  });
+
+  var side=document.getElementById('side');
+  function closeMenu(){document.body.classList.remove('menu')}
+  document.getElementById('menuBtn').addEventListener('click',function(){document.body.classList.toggle('menu')});
+  document.getElementById('scrim').addEventListener('click',closeMenu);
+  function render(){
+    var id=(location.hash||'').replace('#','');
+    if(!document.getElementById('v-'+id)) id='home';
+    document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('active',v.id==='v-'+id)});
+    var v=document.getElementById('v-'+id);
+    side.querySelectorAll('.nl[data-r]').forEach(function(a){a.classList.toggle('on',a.dataset.r===id)});
+    document.title=(id==='home'?'Neelanjana — Product Designer Portfolio':names[id]+' · Neelanjana');
+    document.querySelectorAll('video').forEach(function(x){ if(!v.contains(x)) try{x.pause()}catch(e){} });
+    closeMenu();
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',render);
+  render();
+})();
+</script>
+</body>
+</html>
