@@ -1,6 +1,6 @@
 # Neelanjana's Portfolio
 
-Live at **https://neelanjana09.github.io**
+Live at **https://neelanjana09.github.io/neelanjana-portfolio**
 
 ## How to update the site
 
